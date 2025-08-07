@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block title %}Add New Book{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-7">
+            <div class="card shadow-lg border-0 glass-card">
+                <div class="card-header bg-gradient-primary text-white py-4">
+                    <h3 class="mb-0 text-center">
+                        <i class="fas fa-plus-circle me-2"></i>Add a New Book to the Collection
+                    </h3>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    <form method="POST" action="{{ url_for('add_book') }}" enctype="multipart/form-data" class="needs-validation" novalidate>
+                        <!-- Book ID Field -->
+                        <div class="mb-4 form-floating">
+                            <input type="text" class="form-control" id="book_id" name="book_id" placeholder="Enter Book ID" required>
+                            <label for="book_id">Book ID</label>
+                            <div class="invalid-feedback">Please provide a unique numeric book ID.</div>
+                        </div>
+                        
+                        <!-- Title Field -->
+                        <div class="mb-4 form-floating">
+                            <input type="text" class="form-control" id="title" name="title" placeholder="Enter Book Title" required>
+                            <label for="title">Title</label>
+                            <div class="invalid-feedback">A book title is required.</div>
+                        </div>
+                        
+                        <!-- Author Field -->
+                        <div class="mb-4 form-floating">
+                            <input type="text" class="form-control" id="author" name="author" placeholder="Enter Author Name" required>
+                            <label for="author">Author</label>
+                            <div class="invalid-feedback">Please provide the author's name.</div>
+                        </div>
+                        
+                        <!-- ========== START: MODIFIED PDF UPLOAD SECTION ========== -->
+                        <div class="mb-4">
+                            <label class="form-label">Book PDF</label>
+                            <div class="file-upload-wrapper">
+                                <input type="file" id="pdf_file" name="pdf_file" accept=".pdf" class="file-upload-input">
+                                <label for="pdf_file" class="file-upload-label">
+                                    <i class="fas fa-cloud-upload-alt me-2"></i>
+                                    <span id="file-chosen-text">Choose a PDF file...</span>
+                                </label>
+                            </div>
+                            <div class="form-text text-white-50 mt-2">Upload a PDF to enable the 'Ask the Book' feature.</div>
+                        </div>
+                        <!-- ========== END: MODIFIED PDF UPLOAD SECTION ========== -->
+                        
+                        <!-- Form Actions -->
+                        <div class="d-grid gap-3 pt-3">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-save me-2"></i>Save Book
+                            </button>
+                            <a href="{{ url_for('books') }}" class="btn btn-outline-light">
+                                <i class="fas fa-arrow-left me-2"></i>Back to Collection
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== START: CSS FOR FILE UPLOAD BUTTON ========== -->
+<style>
+.file-upload-wrapper {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    width: 100%;
+}
+.file-upload-input {
+    /* Hide the default file input */
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+.file-upload-label {
+    display: flex; /* Use flexbox for alignment */
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+    color: rgba(255, 255, 255, 0.8);
+    padding: 1rem 1.5rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+.file-upload-wrapper:hover .file-upload-label {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #4361ee; /* Use primary color from your theme */
+    color: white;
+}
+/* Style change when a file is chosen */
+.file-upload-wrapper .file-upload-input:valid + .file-upload-label {
+    border-color: var(--success); /* Use success color from your theme */
+    background-color: rgba(76, 201, 240, 0.1);
+}
+#file-chosen-text {
+    /* Prevent text from overflowing */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 90%;
+}
+</style>
+<!-- ========== END: CSS FOR FILE UPLOAD BUTTON ========== -->
+
+
+<script>
+// Standard Bootstrap form validation
+(function() {
+    'use strict';
+    window.addEventListener('load', function() {
+        var forms = document.getElementsByClassName('needs-validation');
+        Array.prototype.filter.call(forms, function(form) {
+            form.addEventListener('submit', function(event) {
+                if (form.checkValidity() === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            }, false);
+        });
+    }, false);
+})();
+
+// ========== START: JAVASCRIPT FOR FILENAME DISPLAY ==========
+const pdfFileInput = document.getElementById('pdf_file');
+const fileChosenText = document.getElementById('file-chosen-text');
+
+if (pdfFileInput) {
+    pdfFileInput.addEventListener('change', function() {
+        // Check if a file is selected
+        if (this.files && this.files.length > 0) {
+            // Display the name of the first file
+            fileChosenText.textContent = this.files[0].name;
+        } else {
+            // Reset to default text if no file is chosen
+            fileChosenText.textContent = 'Choose a PDF file...';
+        }
+    });
+}
+// ========== END: JAVASCRIPT FOR FILENAME DISPLAY ==========
+</script>
+{% endblock %}

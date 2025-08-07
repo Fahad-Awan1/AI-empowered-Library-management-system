@@ -1,0 +1,4 @@
+2,Power of focus,Michael Henry,True
+189,Letter,Mr yawar,True
+200,AI,me,True
+10000,Thomas calculas,Fahad,True
